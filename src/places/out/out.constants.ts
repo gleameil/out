@@ -1,7 +1,3 @@
-// general export constants
-
-export const longestTimeOut = 10;
-
 // cloud export constants
 
 export const cloudCircleClassName = 'cloud-circle';
