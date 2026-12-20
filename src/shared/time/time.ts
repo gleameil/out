@@ -1,3 +1,4 @@
+import { out } from "../../places/out/out";
 import { BEGINNING_OF_FEBRUARY } from "./time.februaryConstants";
 import { Day, JANUARY_SCHEDULE, Time, TimeForDay, TIMES } from "./time.januaryConstants";
 import { WindowWithClock } from "./time.sharedConstants";
@@ -104,6 +105,9 @@ export function goToNextKindOfWeather() {
     while (newWeather === oldWeather) {
       goToNextTimeOfDay();
       const newTime = timeOfDayFromDate();
+      if (getTime().getMonth() !== 0) {
+        break;
+      }
       const newDay = dayOfTheMonth();
       newWeather = JANUARY_SCHEDULE[newDay - 1][newTime.name].weather;
     }
