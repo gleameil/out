@@ -1,6 +1,6 @@
 // general export constants
 
-export const longestTimeOut = 100;
+export const longestTimeOut = 10;
 
 // cloud export constants
 

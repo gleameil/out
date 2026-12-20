@@ -1,5 +1,5 @@
 import { JANUARY_COLORS } from "../../shared/color";
-import { createAudio, createDivWithElements, removeByClassName, setBackground } from "../../shared/helpers";
+import { createAudio, createDivWithElements, goHome, randomIntegerInRange, removeByClassName, setBackground } from "../../shared/helpers";
 import { longestTimeOut } from "./out.constants";
 import { move, setUpSpeech } from "./out.helpers";
 import './out.css';
@@ -22,8 +22,12 @@ export function escapeOut() {
   localStorage.setItem('wanderCount', `${howManyTimesHaveYouGoneOut + 1}`);
   setTimeout(() => {
     removeByClassName('out');
-    goToNextKindOfWeather();
-    setUpWindow();
+    if (getTime().getMonth() === 0) {
+      goToNextKindOfWeather();
+      setUpWindow();
+    } else {
+      goHome();
+    }
   }, 10);
 }
 
@@ -61,5 +65,5 @@ export function out() {
   setUpSpeech(0, ['', '', '', '']);
   localStorage.setItem('counter', `${longestTimeOut}`);
   playIfAllowed(audio);
-  move(longestTimeOut, container);
+  move(randomIntegerInRange(7, 13), container);
 }

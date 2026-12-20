@@ -1,6 +1,6 @@
 import { JANUARY_COLORS } from "../../shared/color";
 import { makeCoordinateStringVH, makeCoordinateStringVW, randomInRange, randomIntegerInRange, removeByClassName } from "../../shared/helpers";
-import { getTime, goToNextKindOfWeather } from "../../shared/time/time";
+import { getTime } from "../../shared/time/time";
 import { snowstorm } from "../january/wordstorm/wordstorm.helpers";
 import { escapeOut } from "./out";
 import { cloudCircleClassName, cloudCircleClassNameColors, cloudCircleCountMaximum, cloudCircleCountMinimum, cloudCircleDiameterMaximum, cloudCircleDiameterMinimum, cloudCount, firstCoordinates, longestTimeOut, phraseCountMaximum, phraseCountMinimum, phraseLocationMaximum, phraseLocationMinimum, song, JANUARY_UTTERANCE_SERIES } from "./out.constants";
@@ -110,6 +110,8 @@ export function move(counter: number, parent: HTMLDivElement) {
       clickHandler: escapeOut,
       hoverColor: JANUARY_COLORS.white,
     })
+  } else if (counter === 0) {
+    escapeOut();
   }
   setTimeout(() => move(counter - 1, parent), 10000);
 }

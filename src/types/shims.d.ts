@@ -3,3 +3,10 @@
 
 // Parcel turns a CSS import into a build-time side effect.
 declare module '*.css';
+
+declare const process: {
+  env: {
+    NODE_ENV: 'development' | 'production' | 'test';
+    [key: string]: string | undefined;
+  }
+}
