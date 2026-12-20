@@ -37,7 +37,7 @@ export function out() {
   const all = document.getElementsByTagName('html')[0];
   setBackground(JANUARY_COLORS.gray);
   if (isJanuary) {
-    console.log('The gray is infinite, and not much happens here, at least not in January... Some say it\'s the most fundamental reality. If you can find your way out, you\'ll be able to get in, but otherwise it\'s just kinda like this forever :(');
+    console.log('The gray is infinite, and not much happens here, at least not in January... Some say it\'s the most fundamental reality. If you can find your way out, you\'ll be able to get in, but otherwise it\'s just kinda like this forever :(. Try catching a snowflake.');
   } else { // February
     console.log('Patience. This too shall pass.')
   }
