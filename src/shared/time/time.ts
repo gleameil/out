@@ -1,5 +1,5 @@
-import { Day, JANUARY_SCHEDULE, Time, TimeForDay, TIMES } from "./time.januaryConstants";
-import { WindowWithClock } from "./time.sharedConstants";
+import { BEGINNING_OF_FEBRUARY } from "./time.februaryConstants";
+import { JANUARY_SCHEDULE, Time, TimeForDay, TIMES } from "./time.januaryConstants";
 
 export function setTime(time: Date) {
   localStorage.setItem('evernostianNow', `${time.getTime()}`);
@@ -82,7 +82,7 @@ export function goToNextTimeOfDay() {
   const nextIndex = TIMES.indexOf(time) + 1;
   if (nextIndex === TIMES.length) {
     if (currentDay + 1 > 31) {
-      setTime(new Date(2024, 0)); 
+      setTime(new Date(BEGINNING_OF_FEBRUARY)); 
     } else {
       setTime(new Date(2024, 0, currentDay + 1));
     }
@@ -95,15 +95,20 @@ export function goToNextTimeOfDay() {
 }
 
 export function goToNextKindOfWeather() {
-  const time = timeOfDayFromDate();
-  const currentDay = dayOfTheMonth();
-  const oldWeather = JANUARY_SCHEDULE[currentDay - 1][time.name].weather;
-  let newWeather = oldWeather;
-  while (newWeather === oldWeather) {
-    goToNextTimeOfDay();
-    const newTime = timeOfDayFromDate();
-    const newDay = dayOfTheMonth();
-    newWeather = JANUARY_SCHEDULE[newDay - 1][newTime.name].weather;
+  if (getTime().getMonth() === 0) {
+    const time = timeOfDayFromDate();
+    const currentDay = dayOfTheMonth();
+    const oldWeather = JANUARY_SCHEDULE[currentDay - 1][time.name].weather;
+    let newWeather = oldWeather;
+    while (newWeather === oldWeather) {
+      goToNextTimeOfDay();
+      if (getTime().getMonth() !== 0) {
+        break;
+      }
+      const newTime = timeOfDayFromDate();
+      const newDay = dayOfTheMonth();
+      newWeather = JANUARY_SCHEDULE[newDay - 1][newTime.name].weather;
+    }
   }
 }
 

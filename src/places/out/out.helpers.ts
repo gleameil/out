@@ -1,9 +1,9 @@
 import { JANUARY_COLORS } from "../../shared/color";
 import { makeCoordinateStringVH, makeCoordinateStringVW, randomInRange, randomIntegerInRange, removeByClassName } from "../../shared/helpers";
-import { getTime, goToNextKindOfWeather } from "../../shared/time/time";
+import { getTime } from "../../shared/time/time";
 import { snowstorm } from "../january/wordstorm/wordstorm.helpers";
 import { escapeOut } from "./out";
-import { cloudCircleClassName, cloudCircleClassNameColors, cloudCircleCountMaximum, cloudCircleCountMinimum, cloudCircleDiameterMaximum, cloudCircleDiameterMinimum, cloudCount, firstCoordinates, longestTimeOut, phraseCountMaximum, phraseCountMinimum, phraseLocationMaximum, phraseLocationMinimum, song, JANUARY_UTTERANCE_SERIES } from "./out.constants";
+import { cloudCircleClassName, cloudCircleClassNameColors, cloudCircleCountMaximum, cloudCircleCountMinimum, cloudCircleDiameterMaximum, cloudCircleDiameterMinimum, cloudCount, firstCoordinates, phraseCountMaximum, phraseCountMinimum, phraseLocationMaximum, phraseLocationMinimum, song, JANUARY_UTTERANCE_SERIES } from "./out.constants";
 
 // Make clouds
 
@@ -96,7 +96,7 @@ export function removeOldElements(oldCounter: number) {
 }
 
 
-export function move(counter: number, parent: HTMLDivElement) {
+export function move(counter: number, originalCounter: number, parent: HTMLDivElement) {
   localStorage.setItem('counter', `${counter}`);
   const oldCounter = counter + 1;
   setTimeout(() => removeOldElements(oldCounter), 2000);
@@ -107,11 +107,13 @@ export function move(counter: number, parent: HTMLDivElement) {
       parent: parent,
       colors: [JANUARY_COLORS.lightGray],
       quantity: Math.floor(Math.random()) * 45 + 20,
-      clickHandler: escapeOut,
+      clickHandler: () => escapeOut(originalCounter),
       hoverColor: JANUARY_COLORS.white,
     })
+  } else if (counter === 0) {
+    escapeOut(originalCounter);
   }
-  setTimeout(() => move(counter - 1, parent), 10000);
+  setTimeout(() => move(counter - 1, originalCounter, parent), 10000);
 }
 
 export function setNewPossibleUtterance(utteranceSet: number, i: number, currentPossibleUtterances: string[]) {
@@ -160,4 +162,8 @@ export function setUpSpeech(utteranceSet: number, currentPossibleUtterances: str
   for (let i = 0; i < JANUARY_UTTERANCE_SERIES[utteranceSet].length; i++) {
       setNewPossibleUtterance(utteranceSet, i, currentPossibleUtterances);
   }
+}
+
+export function longestTimeOut() {
+  return randomIntegerInRange(13, 52)
 }

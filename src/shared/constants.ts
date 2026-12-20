@@ -1,7 +1,6 @@
 import { JanuaryColor } from "./color";
 
-export const IN = 'https://gleameil.github.io/in'
-// export const IN = 'http://localhost:1234';
+export const IN = process.env.NODE_ENV === 'development' ? 'http://localhost:1234' : 'https://gleameil.github.io/in'
 
 export interface ImageURLSrc {
   src: URL;

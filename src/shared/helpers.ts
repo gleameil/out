@@ -1,6 +1,6 @@
 import { AudioURLSrc, ImagePathAndAltText, ImageURLSrc, IN, LinearGradient } from './constants';
 import { canPlayAudio, setCanPlayFromQuery } from './sound';
-import { setTimeFromQuery } from './time/time';
+import { getTime, setTimeFromQuery } from './time/time';
 
 export function makeLinearGradient(gradient: LinearGradient): string {
   return `linear-gradient(${gradient.degrees}deg, ${gradient.color1}, ${gradient.color2})`;
@@ -93,9 +93,10 @@ export function createHomewardButton(text: string, classNames: string[], goBack:
   return button;
 }
 
-export function goHome(event: Event) {
-  event.stopPropagation();
+export function goHome(event?: Event) {
+  event?.stopPropagation();
   const inUrl = new URL(IN);
+  inUrl.searchParams.append('time', `${getTime().getTime()}`)
   inUrl.searchParams.append('canPlay', `${canPlayAudio()}`);
   window.location.assign(inUrl);
 }

@@ -556,7 +556,7 @@ export const SNOWSIGHT_DIALOGUES: {[key: number]: Dialogue} = {
       log: 'She is being deliberately provocative here, and personally I find that familiarity breeds contempt, but I\'ve seen the other thing happen enough with her to think there\'s something to this. [O]',
     },
     {
-      words: 'but enough philosophy! We should hold the Thing Itself',
+      words: 'but enough philosophy! We hold the Thing Itself',
       speaker: SNOWSIGHT_SPEAKERS.indigoJennie,
       log: 'Enough philosophy? Not like reams too much? [O]'
     },{
